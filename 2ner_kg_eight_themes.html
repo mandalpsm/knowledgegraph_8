@@ -1,0 +1,582 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg0:#ffffff;--bg1:#f5f5f5;--bg2:#ebebeb;
+--tx0:#111111;--tx1:#555555;--tx2:#888888;
+--bd:#e0e0e0;--bd2:#cccccc;
+--acc:#7F77DD;--acc2:#534AB7;
+--panel-r:12px;--el-r:8px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg1);color:var(--tx0);transition:background .3s,color .3s}
+.app{padding:0 0 2rem}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--bg0);border-bottom:0.5px solid var(--bd);gap:12px;flex-wrap:wrap}
+.brand{font-size:16px;font-weight:600;color:var(--tx0)}
+.brand span{color:var(--acc);font-weight:400}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.theme-strip{display:flex;align-items:center;gap:6px;padding:8px 18px;background:var(--bg0);border-bottom:0.5px solid var(--bd);overflow-x:auto}
+.theme-strip-label{font-size:11px;color:var(--tx2);white-space:nowrap;margin-right:4px}
+.th-btn{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s;flex-shrink:0}
+.th-btn.active{border-color:var(--tx0);transform:scale(1.2)}
+.th-name{font-size:11px;color:var(--tx1);white-space:nowrap}
+
+.vtabs{display:flex;gap:1px;padding:0 18px;background:var(--bg0);border-bottom:0.5px solid var(--bd)}
+.vtab{padding:9px 14px;font-size:12px;font-weight:500;color:var(--tx2);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s}
+.vtab.active{color:var(--acc);border-bottom-color:var(--acc)}
+
+.body{padding:14px 18px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:start}
+
+.panel{background:var(--bg0);border:0.5px solid var(--bd);border-radius:var(--panel-r);overflow:hidden}
+.ph{padding:10px 14px;border-bottom:0.5px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.pt{font-size:12px;font-weight:600;color:var(--tx0)}
+.pb{padding:12px 14px}
+
+.itabs{display:flex;gap:2px;background:var(--bg1);border-radius:var(--el-r);padding:3px;margin-bottom:10px}
+.itab{flex:1;padding:5px 4px;font-size:11px;font-weight:500;color:var(--tx1);background:none;border:none;cursor:pointer;border-radius:6px;text-align:center;transition:all .15s}
+.itab.active{background:var(--bg0);color:var(--tx0);border:0.5px solid var(--bd)}
+.imode{display:none}.imode.active{display:block}
+
+textarea{width:100%;resize:none;font-size:12px;border:0.5px solid var(--bd2);border-radius:var(--el-r);padding:8px 10px;color:var(--tx0);background:var(--bg0);line-height:1.6;outline:none;font-family:inherit}
+textarea:focus{border-color:var(--acc)}
+
+.dropz{border:1.5px dashed var(--bd2);border-radius:var(--el-r);padding:1.5rem 1rem;text-align:center;cursor:pointer;position:relative;transition:background .15s}
+.dropz:hover{background:var(--bg1)}
+.dropz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dropz-t{font-size:12px;color:var(--tx1)}
+.dropz-f{font-size:10px;color:var(--tx2);margin-top:3px}
+
+.tog-grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.etog{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:var(--el-r);border:0.5px solid;cursor:pointer;font-size:11px;font-weight:500;user-select:none;transition:opacity .15s}
+.etog.off{opacity:.3}
+.etog-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+.run-btn{width:100%;padding:9px;font-size:13px;font-weight:600;background:var(--acc);color:#fff;border:none;border-radius:var(--el-r);cursor:pointer;transition:opacity .15s;margin-top:8px}
+.run-btn:hover{opacity:.88}
+.run-btn:disabled{opacity:.4;cursor:not-allowed}
+.pbar{height:2px;background:var(--bg2);border-radius:2px;margin-top:6px;overflow:hidden;display:none}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+
+.vp{display:none}.vp.active{display:block}
+.ann-out{font-size:13px;line-height:2.2;color:var(--tx0)}
+.etag{display:inline;border-radius:4px;padding:1px 5px;cursor:default}
+.etag-lbl{font-size:9px;font-weight:600;vertical-align:super;margin-left:2px;opacity:.7}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.stat{background:var(--bg1);border-radius:var(--el-r);padding:8px 10px}
+.stat-n{font-size:18px;font-weight:600;color:var(--tx0)}
+.stat-l{font-size:10px;color:var(--tx2);margin-top:1px}
+
+.etbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+.etbl th{text-align:left;color:var(--tx2);font-weight:600;padding:3px 6px;border-bottom:0.5px solid var(--bd)}
+.etbl td{padding:4px 6px;border-bottom:0.5px solid var(--bd);color:var(--tx0)}
+.etbl tr:last-child td{border-bottom:none}
+.epill{display:inline-block;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:600}
+
+.empty-st{text-align:center;padding:2rem 1rem;color:var(--tx2);font-size:12px}
+
+#kg-canvas{width:100%;border-radius:var(--el-r);background:var(--bg1);display:block;cursor:grab}
+#kg-canvas:active{cursor:grabbing}
+
+.kg-tools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.sm-btn{padding:4px 9px;font-size:11px;background:var(--bg1);border:0.5px solid var(--bd);border-radius:var(--el-r);cursor:pointer;color:var(--tx1);transition:background .15s}
+.sm-btn:hover{background:var(--bg2)}
+select{font-size:11px;padding:4px 8px;border:0.5px solid var(--bd);border-radius:var(--el-r);background:var(--bg0);color:var(--tx0);outline:none}
+.kg-leg{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.kl{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx1)}
+.kl-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+.rtbl{width:100%;border-collapse:collapse;font-size:11px}
+.rtbl th{text-align:left;color:var(--tx2);font-weight:600;padding:3px 6px;border-bottom:0.5px solid var(--bd)}
+.rtbl td{padding:4px 6px;border-bottom:0.5px solid var(--bd);color:var(--tx0)}
+.rtbl tr:last-child td{border-bottom:none}
+
+.node-info{display:none;margin-top:8px;background:var(--bg1);border-radius:var(--el-r);padding:8px 12px;font-size:11px;color:var(--tx0)}
+
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg1);border:0.5px solid var(--bd);border-radius:var(--el-r);padding:4px 8px;font-size:11px;color:var(--tx0);margin-top:6px}
+
+.ctrl-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ctrl-lbl{font-size:11px;color:var(--tx1);min-width:58px}
+</style>
+
+<div class="app">
+<h2 class="sr-only">NER Generator with Knowledge Graph and 8 themes</h2>
+
+<div class="topbar">
+  <div class="brand">NER <span>+ knowledge graph</span></div>
+  <div class="topbar-right">
+    <span id="char-count" style="font-size:11px;color:var(--tx2)">0 chars</span>
+    <button class="sm-btn" onclick="copyOutput()">Copy</button>
+    <button class="sm-btn" onclick="exportJSON()">JSON</button>
+    <button class="sm-btn" onclick="exportCSV()">CSV</button>
+  </div>
+</div>
+
+<div class="theme-strip">
+  <span class="theme-strip-label">Theme</span>
+  <div id="theme-swatches"></div>
+  <span class="th-name" id="theme-name-display">Lavender</span>
+</div>
+
+<div class="vtabs">
+  <button class="vtab active" onclick="switchView('ner',this)">NER view</button>
+  <button class="vtab" onclick="switchView('graph',this)">Knowledge graph</button>
+  <button class="vtab" onclick="switchView('triples',this)">Triples</button>
+</div>
+
+<div class="body">
+
+<div style="display:flex;flex-direction:column;gap:12px">
+  <div class="panel">
+    <div class="ph"><span class="pt">Input</span></div>
+    <div class="pb">
+      <div class="itabs">
+        <button class="itab active" onclick="switchInput('text',this)">Type / paste</button>
+        <button class="itab" onclick="switchInput('upload',this)">Upload file</button>
+      </div>
+      <div class="imode active" id="imode-text">
+        <textarea id="text-input" rows="8" placeholder="Paste any text — news, research, reports, contracts…" oninput="onTI(this.value)"></textarea>
+      </div>
+      <div class="imode" id="imode-upload">
+        <div class="dropz">
+          <input type="file" accept=".txt,.csv,.json,.md,.html,.tsv" onchange="handleFile(this.files[0])">
+          <div class="dropz-t">Drop a file or click to browse</div>
+          <div class="dropz-f">TXT · CSV · JSON · MD · HTML · TSV</div>
+        </div>
+        <div id="fchip"></div>
+        <textarea id="fp" rows="6" style="margin-top:8px;display:none" oninput="onTI(this.value)"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ph"><span class="pt">Entity types</span></div>
+    <div class="pb">
+      <div class="tog-grid" id="entity-toggles"></div>
+      <div class="pbar" id="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+      <button class="run-btn" id="run-btn" onclick="runNER()">Run NER + build graph</button>
+    </div>
+  </div>
+
+  <div class="panel" id="graph-ctrl-panel" style="display:none">
+    <div class="ph"><span class="pt">Graph controls</span></div>
+    <div class="pb">
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Layout</span>
+        <select id="layout-sel" onchange="relayout()" style="flex:1">
+          <option value="force">Force-directed</option>
+          <option value="radial">Radial</option>
+          <option value="cluster">Cluster by type</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Min edges</span>
+        <input type="range" min="1" max="5" value="1" step="1" id="min-edges" oninput="document.getElementById('mev').textContent=this.value;redrawGraph()" style="flex:1">
+        <span id="mev" style="font-size:11px;min-width:12px">1</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sm-btn" onclick="resetZoom()">Reset view</button>
+        <button class="sm-btn" onclick="toggleLabels()">Toggle labels</button>
+        <button class="sm-btn" onclick="exportGraphJSON()">Export JSON</button>
+        <button class="sm-btn" onclick="exportGraphCSV()">Export CSV</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+  <div class="panel">
+    <div class="ph">
+      <span class="pt" id="rpanel-title">Results</span>
+    </div>
+    <div class="pb">
+      <div class="empty-st" id="empty-st">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin:0 auto 8px;display:block"><rect x="3" y="5" width="22" height="18" rx="3" stroke="#ccc" stroke-width="1"/><path d="M7 10h14M7 14h10M7 18h6" stroke="#ccc" stroke-width="1" stroke-linecap="round"/></svg>
+        Enter text and click <strong style="font-weight:600">Run NER + build graph</strong>
+      </div>
+
+      <div class="vp active" id="vp-ner" style="display:none">
+        <div id="leg-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+        <div class="ann-out" id="ann-text"></div>
+        <div class="stats-row" id="stats-row"></div>
+        <div style="margin-top:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <span style="font-size:11px;color:var(--tx2)">All entities</span>
+            <button class="sm-btn" onclick="exportCSV()">Download CSV</button>
+          </div>
+          <table class="etbl"><thead><tr><th>Entity</th><th>Type</th><th>Count</th></tr></thead><tbody id="etbody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="vp" id="vp-graph" style="display:none">
+        <div class="kg-tools">
+          <span style="font-size:11px;color:var(--tx2)">Drag · scroll to zoom · click node</span>
+        </div>
+        <canvas id="kg-canvas" height="400"></canvas>
+        <div class="kg-leg" id="kg-leg"></div>
+        <div class="node-info" id="node-info"></div>
+      </div>
+
+      <div class="vp" id="vp-triples" style="display:none">
+        <p style="font-size:11px;color:var(--tx2);margin-bottom:8px">Subject → relation → object triples</p>
+        <table class="rtbl"><thead><tr><th>Subject</th><th>Relation</th><th>Object</th></tr></thead><tbody id="rtbody"></tbody></table>
+        <div id="triples-empty" style="text-align:center;padding:1.5rem;font-size:11px;color:var(--tx2);display:none">Run NER first</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const THEMES = [
+  {name:'Lavender', color:'#7F77DD',
+   bg0:'#ffffff',bg1:'#f5f4ff',bg2:'#ede9fe',
+   tx0:'#1a1740',tx1:'#534AB7',tx2:'#8b87c4',
+   bd:'#ddd9f9',bd2:'#c4bff4',
+   acc:'#7F77DD',acc2:'#534AB7',
+   nodes:['#7F77DD','#1D9E75','#378ADD','#BA7517','#639922','#D4537E','#D85A30','#888780']},
+  {name:'Midnight', color:'#1a1a2e',
+   bg0:'#1a1a2e',bg1:'#16213e',bg2:'#0f3460',
+   tx0:'#e0e0ff',tx1:'#a0a0cc',tx2:'#6060aa',
+   bd:'#2a2a50',bd2:'#3a3a70',
+   acc:'#e94560',acc2:'#c73652',
+   nodes:['#e94560','#0f8a7c','#4a90d9','#d4a017','#5a9e22','#c45088','#d86030','#8080a0']},
+  {name:'Forest', color:'#1D9E75',
+   bg0:'#f4faf7',bg1:'#e8f5ef',bg2:'#d0ead9',
+   tx0:'#0a2e1a',tx1:'#1D9E75',tx2:'#5aaa7a',
+   bd:'#b8dfc8',bd2:'#92cca8',
+   acc:'#0F6E56',acc2:'#085041',
+   nodes:['#0F6E56','#7F77DD','#185FA5','#BA7517','#639922','#D4537E','#D85A30','#888780']},
+  {name:'Sunset', color:'#D85A30',
+   bg0:'#fff8f5',bg1:'#fef0e8',bg2:'#fcdcc8',
+   tx0:'#3a1508',tx1:'#993C1D',tx2:'#cc7755',
+   bd:'#f5c4a0',bd2:'#e8a080',
+   acc:'#D85A30',acc2:'#993C1D',
+   nodes:['#D85A30','#7F77DD','#378ADD','#BA7517','#1D9E75','#D4537E','#639922','#888780']},
+  {name:'Ocean', color:'#185FA5',
+   bg0:'#f2f8ff',bg1:'#e3f0ff',bg2:'#c8e0ff',
+   tx0:'#061830',tx1:'#185FA5',tx2:'#5585cc',
+   bd:'#a8c8ee',bd2:'#80aadd',
+   acc:'#185FA5',acc2:'#0C447C',
+   nodes:['#185FA5','#1D9E75','#D85A30','#BA7517','#639922','#D4537E','#7F77DD','#888780']},
+  {name:'Rose', color:'#D4537E',
+   bg0:'#fff5f8',bg1:'#ffe8ef',bg2:'#ffd0de',
+   tx0:'#35091c',tx1:'#993556',tx2:'#cc6688',
+   bd:'#f0b0c8',bd2:'#e090aa',
+   acc:'#D4537E',acc2:'#993556',
+   nodes:['#D4537E','#7F77DD','#185FA5','#BA7517','#1D9E75','#D85A30','#639922','#888780']},
+  {name:'Obsidian', color:'#2C2C2A',
+   bg0:'#18181a',bg1:'#222225',bg2:'#2e2e32',
+   tx0:'#f0f0ee',tx1:'#a0a09e',tx2:'#606060',
+   bd:'#38383c',bd2:'#484850',
+   acc:'#AFA9EC',acc2:'#7F77DD',
+   nodes:['#AFA9EC','#5DCAA5','#85B7EB','#EF9F27','#97C459','#ED93B1','#F0997B','#B4B2A9']},
+  {name:'Sand', color:'#BA7517',
+   bg0:'#fdfaf3',bg1:'#f8f2e0',bg2:'#f0e4c0',
+   tx0:'#2a1f00',tx1:'#854F0B',tx2:'#aa8833',
+   bd:'#e0cc90',bd2:'#ccb060',
+   acc:'#BA7517',acc2:'#854F0B',
+   nodes:['#BA7517','#7F77DD','#185FA5','#1D9E75','#639922','#D4537E','#D85A30','#888780']},
+];
+
+let currentTheme = 0;
+
+function applyTheme(i){
+  currentTheme=i;
+  const t=THEMES[i];
+  const r=document.documentElement.style;
+  r.setProperty('--bg0',t.bg0);r.setProperty('--bg1',t.bg1);r.setProperty('--bg2',t.bg2);
+  r.setProperty('--tx0',t.tx0);r.setProperty('--tx1',t.tx1);r.setProperty('--tx2',t.tx2);
+  r.setProperty('--bd',t.bd);r.setProperty('--bd2',t.bd2);
+  r.setProperty('--acc',t.acc);r.setProperty('--acc2',t.acc2);
+  document.getElementById('theme-name-display').textContent=t.name;
+  document.querySelectorAll('.th-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+  ET.forEach((e,ei)=>{e._node=t.nodes[ei]||e.node0});
+  rebuildToggles();
+  if(lastEntities.length){renderNER(currentText,lastEntities);renderTriples(lastTriples)}
+  if(currentView==='graph'&&graphNodes.length){buildKGLegend();drawGraph()}
+}
+
+function buildThemeSwatches(){
+  const wrap=document.getElementById('theme-swatches');
+  THEMES.forEach((t,i)=>{
+    const b=document.createElement('div');
+    b.className='th-btn'+(i===0?' active':'');
+    b.style.background=t.color;b.title=t.name;
+    b.onclick=()=>applyTheme(i);
+    wrap.appendChild(b);
+  });
+}
+
+const ET_BASE=[
+  {id:'PER',label:'Person',bg:'#EEEDFE',border:'#AFA9EC',text:'#3C3489',node0:'#7F77DD'},
+  {id:'ORG',label:'Organization',bg:'#E1F5EE',border:'#5DCAA5',text:'#085041',node0:'#1D9E75'},
+  {id:'LOC',label:'Location',bg:'#E6F1FB',border:'#85B7EB',text:'#0C447C',node0:'#378ADD'},
+  {id:'DATE',label:'Date/Time',bg:'#FAEEDA',border:'#EF9F27',text:'#633806',node0:'#BA7517'},
+  {id:'MONEY',label:'Money',bg:'#EAF3DE',border:'#97C459',text:'#27500A',node0:'#639922'},
+  {id:'MISC',label:'Misc',bg:'#FBEAF0',border:'#ED93B1',text:'#72243E',node0:'#D4537E'},
+  {id:'PERCENT',label:'Percent',bg:'#FAECE7',border:'#F0997B',text:'#712B13',node0:'#D85A30'},
+  {id:'PRODUCT',label:'Product',bg:'#F1EFE8',border:'#B4B2A9',text:'#444441',node0:'#888780'},
+];
+const ET=ET_BASE.map(e=>({...e,_node:e.node0}));
+const activeTypes=new Set(ET.map(e=>e.id));
+
+function tInfo(id){return ET.find(e=>e.id===id)||ET[ET.length-1]}
+function nodeColor(id){return tInfo(id)._node}
+
+function buildToggles(){
+  const w=document.getElementById('entity-toggles');w.innerHTML='';
+  ET.forEach(e=>{
+    const el=document.createElement('div');
+    el.className='etog';el.id='tog-'+e.id;
+    el.style.cssText=`background:${e.bg};border-color:${e.border};color:${e.text}`;
+    el.innerHTML=`<span class="etog-dot" style="background:${e._node}"></span>${e.label}`;
+    el.onclick=()=>{activeTypes.has(e.id)?activeTypes.delete(e.id):activeTypes.add(e.id);el.classList.toggle('off',!activeTypes.has(e.id))};
+    if(!activeTypes.has(e.id))el.classList.add('off');
+    w.appendChild(el);
+  });
+}
+function rebuildToggles(){buildToggles()}
+
+function switchInput(m,btn){
+  document.querySelectorAll('.itab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.imode').forEach(x=>x.classList.remove('active'));
+  document.getElementById('imode-'+m).classList.add('active');
+}
+function onTI(v){currentText=v;document.getElementById('char-count').textContent=v.length.toLocaleString()+' chars'}
+function handleFile(file){
+  if(!file)return;
+  document.getElementById('fchip').innerHTML=`<div class="chip"><span>${file.name}</span><span style="cursor:pointer;color:var(--tx2);margin-left:4px" onclick="clearFile()">×</span></div>`;
+  const fp=document.getElementById('fp');fp.style.display='block';
+  const r=new FileReader();r.onload=e=>{fp.value=e.target.result;onTI(e.target.result)};r.readAsText(file);
+}
+function clearFile(){document.getElementById('fchip').innerHTML='';document.getElementById('fp').style.display='none';document.getElementById('fp').value='';onTI('')}
+
+const NER_PATTERNS=[
+  {id:'PER',patterns:[/\b(Mr\.|Mrs\.|Dr\.|Prof\.|Ms\.)\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*/g,/\b[A-Z][a-z]+ [A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\b/g]},
+  {id:'ORG',patterns:[/\b[A-Z][a-zA-Z&'\-]+(?:\s+[A-Z][a-zA-Z&'\-]+)*\s+(?:Inc|Ltd|Corp|Co|LLC|LLP|Group|Bank|Fund|University|College|Institute|Hospital|School|Association|Foundation|Agency|Department|Ministry|Committee|Commission|Council|Authority)\b/g,/\b(?:the\s+)?[A-Z]{2,}(?:\s+[A-Z][a-z]+)?\b(?=\s+(?:said|announced|reported|confirmed|stated|revealed|launched|acquired|merged|partnered|invested|raised|hired))/g]},
+  {id:'LOC',patterns:[/\b(?:New York|Los Angeles|San Francisco|Washington D\.C\.|Washington DC|United States|United Kingdom|European Union|Middle East|South Asia|North America|South America|Southeast Asia|New Delhi|Hong Kong|São Paulo|Buenos Aires|Silicon Valley|Wall Street)\b/g,/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\s*,\s*[A-Z][a-z]+\b/g]},
+  {id:'DATE',patterns:[/\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}\b/g,/\b\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/g,/\bQ[1-4]\s+\d{4}\b/g,/\b(?:last|next|this)\s+(?:week|month|year|quarter)\b/gi]},
+  {id:'MONEY',patterns:[/\$\s*\d+(?:\.\d+)?(?:\s*(?:billion|million|trillion|thousand|bn|mn|tn|k))?\b/gi,/\b\d+(?:\.\d+)?\s*(?:billion|million|trillion)\s*(?:dollars|euros|pounds|rupees|yuan|yen)?\b/gi,/\b(?:USD|EUR|GBP|INR|JPY|CNY)\s*\d+(?:\.\d+)?(?:\s*(?:billion|million|trillion))?\b/gi]},
+  {id:'PERCENT',patterns:[/\b\d+(?:\.\d+)?\s*%/g,/\b\d+(?:\.\d+)?\s*percent\b/gi]},
+  {id:'PRODUCT',patterns:[/\b(?:iPhone|iPad|MacBook|Android|Windows|Linux|ChatGPT|GPT-\d+|Gemini|Claude|Tesla Model\s+[SX3Y]|Galaxy\s+[A-Z]\d+)\b/g]},
+  {id:'MISC',patterns:[/\b(?:COVID-19|AI|ML|NLP|API|GDP|NATO|WHO|UN|IMF|WTO|FDA|CDC|G20|G7)\b/g]},
+];
+
+const REL_PATTERNS=[
+  {src:'PER',tgt:'ORG',rel:'works at',pat:/([A-Z][a-z]+ [A-Z][a-z]+)[,\s]+(?:CEO|CTO|CFO|founder|president|director|head|chief|officer|chairman|co-founder|vice president|VP)\s+(?:of\s+)?([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)/g},
+  {src:'ORG',tgt:'ORG',rel:'acquired',pat:/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\s+(?:acquired|bought|purchased|merged with|took over)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)/gi},
+  {src:'ORG',tgt:'LOC',rel:'located in',pat:/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\s+(?:in|based in|headquartered in|offices in|expanded to)\s+((?:New York|Los Angeles|San Francisco|London|Tokyo|Paris|Berlin|Mumbai|Beijing|Singapore|New Delhi|Hong Kong|Silicon Valley|[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*))/g},
+  {src:'ORG',tgt:'MONEY',rel:'raised',pat:/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\s+(?:raised|secured|invested|received|earned|reported|generated)\s+(\$\s*\d+(?:\.\d+)?(?:\s*(?:billion|million|trillion|bn|mn))?)\b/gi},
+  {src:'PER',tgt:'PER',rel:'met with',pat:/([A-Z][a-z]+ [A-Z][a-z]+)\s+(?:met with|partnered with|collaborated with|joined|worked with)\s+([A-Z][a-z]+ [A-Z][a-z]+)/g},
+  {src:'ORG',tgt:'DATE',rel:'founded in',pat:/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)\s+(?:founded|established|launched|started|created|incorporated)\s+(?:in\s+)?(\d{4}|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4})/gi},
+  {src:'PER',tgt:'ORG',rel:'founded',pat:/([A-Z][a-z]+ [A-Z][a-z]+)\s+(?:founded|co-founded|started|created|launched|established)\s+([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*)/gi},
+];
+
+let currentText='',lastEntities=[],lastTriples=[],graphNodes=[],graphEdges=[],currentView='ner';
+let canvas,ctx,sim={nodes:[],edges:[]},drag=null,camX=0,camY=0,camScale=1,panStart=null,animFrame=null,showLabels=true;
+
+function extractEntities(text){
+  const spans=[];
+  NER_PATTERNS.forEach(def=>{
+    if(!activeTypes.has(def.id))return;
+    def.patterns.forEach(re=>{re.lastIndex=0;let m;while((m=re.exec(text))!==null){const s=m.index,e=m.index+m[0].length;if(!spans.some(sp=>sp.s<e&&sp.e>s))spans.push({s,e,text:m[0].trim(),type:def.id})}});
+  });
+  spans.sort((a,b)=>a.s-b.s);
+  const merged=[];spans.forEach(sp=>{if(!merged.length||sp.s>=merged[merged.length-1].e)merged.push(sp)});
+  return merged;
+}
+
+function extractTriples(text,entities){
+  const triples=[];
+  REL_PATTERNS.forEach(rp=>{rp.pat.lastIndex=0;let m;while((m=rp.pat.exec(text))!==null){const s=m[1]?.trim(),o=m[2]?.trim();if(s&&o&&s!==o)triples.push({subject:s,subjectType:rp.src,relation:rp.rel,object:o,objectType:rp.tgt})}});
+  const ents=entities.map(e=>({text:e.text,type:e.type}));
+  for(let i=0;i<ents.length;i++)for(let j=i+1;j<Math.min(i+4,ents.length);j++){
+    if(ents[i].type!==ents[j].type&&!triples.some(t=>(t.subject===ents[i].text&&t.object===ents[j].text)||(t.subject===ents[j].text&&t.object===ents[i].text))){
+      const rel=inferRel(ents[i].type,ents[j].type);
+      if(rel)triples.push({subject:ents[i].text,subjectType:ents[i].type,relation:rel,object:ents[j].text,objectType:ents[j].type});
+    }
+  }
+  return triples;
+}
+
+function inferRel(t1,t2){
+  const m={PER:{ORG:'associated with',LOC:'mentioned with',DATE:'active during',MONEY:'linked to'},ORG:{PER:'involves',LOC:'operates in',DATE:'active during',MONEY:'reported'},LOC:{PER:'location of',ORG:'hosts',DATE:'event in'},DATE:{PER:'involves',ORG:'event of'}};
+  return m[t1]?.[t2]||m[t2]?.[t1]||null;
+}
+
+function buildGraph(entities,triples){
+  const nodeMap={};
+  entities.forEach(e=>{const k=e.text.toLowerCase();if(!nodeMap[k])nodeMap[k]={id:k,label:e.text,type:e.type,count:0};nodeMap[k].count++});
+  const edges=[];
+  triples.forEach(t=>{
+    const sk=t.subject.toLowerCase(),ok=t.object.toLowerCase();
+    if(!nodeMap[sk])nodeMap[sk]={id:sk,label:t.subject,type:t.subjectType,count:1};
+    if(!nodeMap[ok])nodeMap[ok]={id:ok,label:t.object,type:t.objectType,count:1};
+    if(!edges.some(e=>e.src===sk&&e.tgt===ok&&e.rel===t.relation))edges.push({src:sk,tgt:ok,rel:t.relation});
+  });
+  return{nodes:Object.values(nodeMap),edges};
+}
+
+function runNER(){
+  const t=currentText.trim();if(!t){alert('Please enter or upload some text first.');return}
+  const btn=document.getElementById('run-btn'),pb=document.getElementById('pbar'),pf=document.getElementById('pfill');
+  btn.disabled=true;btn.textContent='Analyzing…';pb.style.display='block';pf.style.width='0%';
+  let p=0;const iv=setInterval(()=>{p=Math.min(p+Math.random()*20,90);pf.style.width=Math.round(p)+'%'},200);
+  setTimeout(()=>{
+    clearInterval(iv);pf.style.width='100%';
+    const ents=extractEntities(t);const trips=extractTriples(t,ents);const {nodes,edges}=buildGraph(ents,trips);
+    lastEntities=ents;lastTriples=trips;graphNodes=nodes;graphEdges=edges;
+    renderNER(t,ents);renderTriples(trips);
+    document.getElementById('empty-st').style.display='none';
+    document.getElementById('vp-ner').style.display='block';
+    document.getElementById('graph-ctrl-panel').style.display='block';
+    if(currentView==='graph')initGraph();
+    setTimeout(()=>{pb.style.display='none';pf.style.width='0%'},400);
+    btn.disabled=false;btn.textContent='Run NER + build graph';
+  },900);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function renderNER(text,entities){
+  let html='',pos=0;const counts={};
+  entities.forEach(en=>{
+    if(en.s>pos)html+=esc(text.slice(pos,en.s));
+    const st=tInfo(en.type);
+    html+=`<span class="etag" style="background:${st.bg};color:${st.text}">${esc(en.text)}<span class="etag-lbl">${en.type}</span></span>`;
+    pos=en.e;counts[en.type]=(counts[en.type]||0)+1;
+  });
+  if(pos<text.length)html+=esc(text.slice(pos));
+  document.getElementById('ann-text').innerHTML=html;
+  const lr=document.getElementById('leg-row');lr.innerHTML='';
+  ET.filter(e=>counts[e.id]).forEach(e=>{lr.innerHTML+=`<div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx1)"><div style="width:8px;height:8px;border-radius:2px;background:${e._node}"></div>${e.label} (${counts[e.id]})</div>`});
+  const uniq=new Set(entities.map(e=>e.text.toLowerCase())).size;
+  const words=text.trim().split(/\s+/).length;
+  document.getElementById('stats-row').innerHTML=`<div class="stat"><div class="stat-n">${entities.length}</div><div class="stat-l">Entities</div></div><div class="stat"><div class="stat-n">${uniq}</div><div class="stat-l">Unique</div></div><div class="stat"><div class="stat-n">${Object.keys(counts).length}</div><div class="stat-l">Types</div></div><div class="stat"><div class="stat-n">${words.toLocaleString()}</div><div class="stat-l">Words</div></div>`;
+  const freq={};entities.forEach(e=>{const k=e.text+'||'+e.type;freq[k]=freq[k]||{text:e.text,type:e.type,count:0};freq[k].count++});
+  const tb=document.getElementById('etbody');tb.innerHTML='';
+  Object.values(freq).sort((a,b)=>b.count-a.count).forEach(e=>{const st=tInfo(e.type);tb.innerHTML+=`<tr><td>${esc(e.text)}</td><td><span class="epill" style="background:${st.bg};color:${st.text}">${e.type}</span></td><td>${e.count}</td></tr>`});
+}
+
+function renderTriples(triples){
+  const tb=document.getElementById('rtbody');tb.innerHTML='';
+  const em=document.getElementById('triples-empty');
+  if(!triples.length){em.style.display='block';return}em.style.display='none';
+  triples.forEach(t=>{const ss=tInfo(t.subjectType),os=tInfo(t.objectType);tb.innerHTML+=`<tr><td><span class="epill" style="background:${ss.bg};color:${ss.text}">${esc(t.subject)}</span></td><td style="color:var(--tx2);font-style:italic">${t.relation}</td><td><span class="epill" style="background:${os.bg};color:${os.text}">${esc(t.object)}</span></td></tr>`});
+}
+
+function initGraph(){
+  canvas=document.getElementById('kg-canvas');ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth;canvas.height=400;
+  const minE=parseInt(document.getElementById('min-edges').value)||1;
+  const ec={};graphEdges.forEach(e=>{ec[e.src]=(ec[e.src]||0)+1;ec[e.tgt]=(ec[e.tgt]||0)+1});
+  const nodes=graphNodes.filter(n=>minE===1||(ec[n.id]||0)>=minE).map(n=>({...n,x:Math.random()*380+60,y:Math.random()*300+50,vx:0,vy:0,r:Math.min(6+n.count*2,18)}));
+  const nm={};nodes.forEach(n=>nm[n.id]=n);
+  const edges=graphEdges.filter(e=>nm[e.src]&&nm[e.tgt]).map(e=>({...e,srcN:nm[e.src],tgtN:nm[e.tgt]}));
+  sim={nodes,edges};
+  applyLayout(document.getElementById('layout-sel').value);
+  buildKGLegend();
+  canvas.onmousedown=mDown;canvas.onmousemove=mMove;canvas.onmouseup=mUp;
+  canvas.onwheel=mWheel;canvas.onclick=cClick;
+  if(animFrame)cancelAnimationFrame(animFrame);tick();
+}
+
+function applyLayout(type){
+  const cx=canvas.width/2,cy=canvas.height/2;
+  if(type==='radial'){
+    const byt={};sim.nodes.forEach(n=>{byt[n.type]=byt[n.type]||[];byt[n.type].push(n)});
+    const types=Object.keys(byt);
+    types.forEach((t,ti)=>{byt[t].forEach((n,ni)=>{n.x=cx+Math.cos((ti/types.length)*Math.PI*2+ni*0.5)*150;n.y=cy+Math.sin((ti/types.length)*Math.PI*2+ni*0.5)*150})});
+  }else if(type==='cluster'){
+    const byt={};sim.nodes.forEach(n=>{byt[n.type]=byt[n.type]||[];byt[n.type].push(n)});
+    const types=Object.keys(byt);const cols=Math.ceil(Math.sqrt(types.length));
+    types.forEach((t,ti)=>{const col=ti%cols,row=Math.floor(ti/cols);const bx=80+col*180,by=80+row*130;byt[t].forEach((n,ni)=>{n.x=bx+(ni%3)*50;n.y=by+Math.floor(ni/3)*40})});
+  }
+}
+
+function relayout(){applyLayout(document.getElementById('layout-sel').value)}
+function redrawGraph(){if(graphNodes.length)initGraph()}
+
+function tick(){
+  if(!sim.nodes.length)return;
+  const cx=canvas.width/2,cy=canvas.height/2;
+  sim.nodes.forEach(n=>{
+    if(n===drag)return;
+    let fx=(cx-n.x)*0.01,fy=(cy-n.y)*0.01;
+    sim.nodes.forEach(o=>{if(o===n)return;const dx=n.x-o.x,dy=n.y-o.y,d=Math.sqrt(dx*dx+dy*dy)||1,rep=1200/(d*d);fx+=dx/d*rep;fy+=dy/d*rep});
+    sim.edges.forEach(e=>{const other=e.srcN===n?e.tgtN:e.tgtN===n?e.srcN:null;if(!other)return;const dx=other.x-n.x,dy=other.y-n.y,d=Math.sqrt(dx*dx+dy*dy)||1,target=100;fx+=(dx-dx/d*target)*0.05;fy+=(dy-dy/d*target)*0.05});
+    n.vx=(n.vx+fx)*0.7;n.vy=(n.vy+fy)*0.7;n.x+=n.vx;n.y+=n.vy;
+    n.x=Math.max(20,Math.min(canvas.width-20,n.x));n.y=Math.max(20,Math.min(canvas.height-20,n.y));
+  });
+  drawGraph();animFrame=requestAnimationFrame(tick);
+}
+
+function drawGraph(){
+  const t=THEMES[currentTheme];
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();ctx.translate(camX,camY);ctx.scale(camScale,camScale);
+  sim.edges.forEach(e=>{
+    const sx=e.srcN.x,sy=e.srcN.y,tx=e.tgtN.x,ty=e.tgtN.y;
+    const d=Math.sqrt((tx-sx)**2+(ty-sy)**2)||1;
+    const ex=tx-(tx-sx)/d*e.tgtN.r,ey=ty-(ty-sy)/d*e.tgtN.r;
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);
+    ctx.strokeStyle=t.bd2+'88';ctx.lineWidth=1/camScale;ctx.stroke();
+    const as=6/camScale,ang=Math.atan2(ey-sy,ex-sx);
+    ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-as*Math.cos(ang-.4),ey-as*Math.sin(ang-.4));ctx.lineTo(ex-as*Math.cos(ang+.4),ey-as*Math.sin(ang+.4));ctx.closePath();ctx.fillStyle=t.bd2;ctx.fill();
+    if(showLabels&&camScale>0.5){ctx.font=`${10/camScale}px sans-serif`;ctx.fillStyle=t.tx2;ctx.textAlign='center';ctx.fillText(e.rel,(sx+tx)/2,(sy+ty)/2-4/camScale)}
+  });
+  sim.nodes.forEach(n=>{
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=nodeColor(n.type);ctx.fill();
+    ctx.strokeStyle=t.bg0;ctx.lineWidth=1.5/camScale;ctx.stroke();
+    if(showLabels){ctx.font=`${11/camScale}px sans-serif`;ctx.fillStyle=t.tx0;ctx.textAlign='center';ctx.fillText(n.label.length>14?n.label.slice(0,13)+'…':n.label,n.x,n.y+n.r+11/camScale)}
+  });
+  ctx.restore();
+}
+
+function tw(cx,cy){return{x:(cx-camX)/camScale,y:(cy-camY)/camScale}}
+function nAt(wx,wy){return sim.nodes.find(n=>Math.sqrt((n.x-wx)**2+(n.y-wy)**2)<n.r+4)}
+function mDown(e){const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,w=tw(mx,my),n=nAt(w.x,w.y);if(n){drag=n}else{panStart={x:mx-camX,y:my-camY}}}
+function mMove(e){const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;if(drag){const w=tw(mx,my);drag.x=w.x;drag.y=w.y;drag.vx=0;drag.vy=0}else if(panStart){camX=mx-panStart.x;camY=my-panStart.y}}
+function mUp(){drag=null;panStart=null}
+function mWheel(e){e.preventDefault();camScale=Math.max(.2,Math.min(4,camScale*(e.deltaY<0?1.1:.9)))}
+function cClick(e){
+  const r=canvas.getBoundingClientRect(),w=tw(e.clientX-r.left,e.clientY-r.top),n=nAt(w.x,w.y);
+  const ni=document.getElementById('node-info');
+  if(n){const rel=sim.edges.filter(ed=>ed.srcN===n||ed.tgtN===n);const st=tInfo(n.type);ni.style.display='block';ni.innerHTML=`<span class="epill" style="background:${st.bg};color:${st.text}">${esc(n.label)}</span> <span style="color:var(--tx2);margin-left:6px">${n.type}</span><br><span style="color:var(--tx2);margin-top:4px;display:block">${rel.length} relation${rel.length!==1?'s':''}: ${rel.map(r=>r.rel+(r.srcN===n?' → '+r.tgtN.label:' ← '+r.srcN.label)).join(', ')}</span>`}
+  else ni.style.display='none';
+}
+function resetZoom(){camX=0;camY=0;camScale=1}
+function toggleLabels(){showLabels=!showLabels}
+function buildKGLegend(){
+  const types=new Set(sim.nodes.map(n=>n.type));
+  const lg=document.getElementById('kg-leg');lg.innerHTML='';
+  ET.filter(e=>types.has(e.id)).forEach(e=>{lg.innerHTML+=`<div class="kl"><div class="kl-dot" style="background:${e._node}"></div>${e.label}</div>`});
+}
+
+function switchView(v,btn){
+  currentView=v;
+  document.querySelectorAll('.vtab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  document.getElementById('rpanel-title').textContent=v==='ner'?'Results':v==='graph'?'Knowledge graph':'Triple store';
+  if(lastEntities.length){
+    document.getElementById('vp-ner').style.display=v==='ner'?'block':'none';
+    document.getElementById('vp-graph').style.display=v==='graph'?'block':'none';
+    document.getElementById('vp-triples').style.display=v==='triples'?'block':'none';
+    if(v==='graph')setTimeout(()=>initGraph(),50);
+    else if(animFrame){cancelAnimationFrame(animFrame);animFrame=null}
+  }
+}
+
+function copyOutput(){navigator.clipboard.writeText(document.getElementById('ann-text').innerText)}
+function exportJSON(){const data={entities:lastEntities.map(e=>({text:e.text,type:e.type,start:e.s,end:e.e})),triples:lastTriples,graph:{nodes:graphNodes,edges:graphEdges}};dl('ner-graph.json',JSON.stringify(data,null,2),'application/json')}
+function exportGraphJSON(){exportJSON()}
+function exportCSV(){const freq={};lastEntities.forEach(e=>{const k=e.text+'||'+e.type;freq[k]=freq[k]||{text:e.text,type:e.type,count:0};freq[k].count++});const rows=['Entity,Type,Count',...Object.values(freq).sort((a,b)=>b.count-a.count).map(e=>`"${e.text.replace(/"/g,'""')}",${e.type},${e.count}`)];dl('ner-entities.csv',rows.join('\n'),'text/csv')}
+function exportGraphCSV(){const rows=['Subject,Relation,Object',...lastTriples.map(t=>`"${t.subject}","${t.relation}","${t.object}"`)];dl('knowledge-graph.csv',rows.join('\n'),'text/csv')}
+function dl(name,content,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;a.click()}
+
+buildThemeSwatches();
+buildToggles();
+</script>
